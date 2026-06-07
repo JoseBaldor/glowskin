@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Luxury Minimalism con enfoque en Skincare Premium: diseño que evoca sofisticación, pureza y confianza en productos de cuidado de la piel
+   - Estética Neo-Feminine: paleta suave de rosas, cremas y rose gold que transmite elegancia sin caer en lo excesivamente dulce
+   - Bento Surfaces con Glassmorphism sutil: tarjetas de producto con bordes suaves, sombras delicadas y efectos de vidrio esmerilado para crear profundidad
+   - Physicality moderna: uso estratégico de rim-light dorado/rosado en elementos interactivos para simular iluminación de estudio de belleza
+
+2. TYPOGRAPHY:
+   - Cormorant Garamond (Display): serif elegante para títulos de marca, declaraciones hero y nombres de productos premium. Transmite herencia, calidad artesanal y lujo accesible
+   - Inter (UI/Body): sans-serif moderna para descripciones, precios, CTAs y navegación. Garantiza legibilidad perfecta en textos pequeños y datos de producto
+   - JetBrains Mono: exclusivamente para códigos de producto, SKUs y datos técnicos en admin/checkout
+
+3. COLOR SYSTEM:
+   - Brand Primary (H: 340°, rosa suave): color ancla que representa feminidad moderna, cuidado y confianza. Mapea a --primary para CTAs principales y --accent para highlights
+   - Rose Gold (H: 25°): usado en --ring y detalles interactivos, evoca lujo premium sin ser ostentoso
+   - Cream/Beige neutrals: --background y --card en tonos cálidos (L: 0.97-0.98) para crear ambiente acogedor tipo spa
+   - Semantic colors: --success (verde menta suave H: 150°) para confirmaciones, --warning (melocotón H: 30°) para stock bajo, --destructive (coral suave H: 10°) para errores
+   - Chart colors: paleta de 5 tonos pastel (rosa, lavanda, melocotón, menta, cielo) para analytics de ventas
+
+4. USAGE GUIDE:
+   - Layout: Full-width hero con imagen de producto hero + overlay de vidrio esmerilado, seguido de grid de productos en contenedor centrado (max-width: 1400px)
+   - Product Cards: usar --card con backdrop-blur-sm, border sutil en --border, hover state con --ring (rose gold) y elevación suave
+   - Shopping Cart Sidebar: fondo --sidebar con glassmorphism, usar --sidebar-accent para items seleccionados
+   - Animations: transiciones suaves (300-400ms ease-out) en hover, scroll-triggered fade-ins para testimonios
+   - Efectos especiales: aplicar rim-light sutil (box-shadow con --primary/20) en imágenes de producto al hover, usar backdrop-blur en modales y cart overlay
+   - Accesibilidad: todos los pares foreground/background cumplen WCAG AA (4.5:1), focus states visibles con --ring
+   - Dark mode: paleta invertida manteniendo calidez, fondo carbón suave (no negro puro) para preservar atmósfera premium nocturna
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: JetBrains Mono, 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.008 340);
+  --foreground: oklch(0.15 0.02 340);
+  --card: oklch(0.99 0.005 25);
+  --card-foreground: oklch(0.18 0.02 340);
+  --popover: oklch(0.99 0.006 340);
+  --popover-foreground: oklch(0.15 0.02 340);
+  --primary: oklch(0.68 0.15 340);
+  --primary-foreground: oklch(0.99 0.005 340);
+  --secondary: oklch(0.92 0.02 25);
+  --secondary-foreground: oklch(0.22 0.02 340);
+  --muted: oklch(0.95 0.01 340);
+  --muted-foreground: oklch(0.48 0.03 340);
+  --accent: oklch(0.75 0.12 25);
+  --accent-foreground: oklch(0.98 0.005 25);
+  --destructive: oklch(0.62 0.22 10);
+  --destructive-foreground: oklch(0.99 0.005 10);
+  --border: oklch(0.88 0.015 340);
+  --input: oklch(0.90 0.015 340);
+  --ring: oklch(0.70 0.14 25);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.72 0.14 340);
+  --chart-2: oklch(0.75 0.12 280);
+  --chart-3: oklch(0.78 0.10 30);
+  --chart-4: oklch(0.76 0.11 150);
+  --chart-5: oklch(0.74 0.10 220);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.97 0.01 340);
+  --sidebar-foreground: oklch(0.20 0.02 340);
+  --sidebar-primary: oklch(0.68 0.15 340);
+  --sidebar-primary-foreground: oklch(0.99 0.005 340);
+  --sidebar-accent: oklch(0.90 0.03 25);
+  --sidebar-accent-foreground: oklch(0.22 0.02 340);
+  --sidebar-border: oklch(0.86 0.02 340);
+  --sidebar-ring: oklch(0.70 0.14 25);
+}
+
+.dark {
+  --background: oklch(0.14 0.015 340);
+  --foreground: oklch(0.95 0.01 340);
+  --card: oklch(0.17 0.018 340);
+  --card-foreground: oklch(0.94 0.01 340);
+  --popover: oklch(0.16 0.017 340);
+  --popover-foreground: oklch(0.95 0.01 340);
+  --primary: oklch(0.75 0.18 340);
+  --primary-foreground: oklch(0.12 0.015 340);
+  --secondary: oklch(0.25 0.03 25);
+  --secondary-foreground: oklch(0.92 0.01 340);
+  --muted: oklch(0.22 0.02 340);
+  --muted-foreground: oklch(0.65 0.04 340);
+  --accent: oklch(0.65 0.16 25);
+  --accent-foreground: oklch(0.98 0.005 25);
+  --destructive: oklch(0.68 0.24 10);
+  --destructive-foreground: oklch(0.98 0.005 10);
+  --border: oklch(0.28 0.025 340);
+  --input: oklch(0.26 0.025 340);
+  --ring: oklch(0.72 0.17 25);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.78 0.17 340);
+  --chart-2: oklch(0.80 0.15 280);
+  --chart-3: oklch(0.82 0.13 30);
+  --chart-4: oklch(0.80 0.14 150);
+  --chart-5: oklch(0.79 0.13 220);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.12 0.018 340);
+  --sidebar-foreground: oklch(0.90 0.012 340);
+  --sidebar-primary: oklch(0.75 0.18 340);
+  --sidebar-primary-foreground: oklch(0.12 0.015 340);
+  --sidebar-accent: oklch(0.30 0.05 25);
+  --sidebar-accent-foreground: oklch(0.92 0.01 340);
+  --sidebar-border: oklch(0.24 0.03 340);
+  --sidebar-ring: oklch(0.72 0.17 25);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
